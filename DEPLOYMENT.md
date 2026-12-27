@@ -10,9 +10,9 @@ The reverse proxy serves the site and API on ports 80 and 8000. FastAPI docs are
 
 The root `render.yaml` defines the FastAPI backend, PostgreSQL database, and Redis-compatible Key Value service. In Render, create a Blueprint from the `potechandrakant/krikbuzz` GitHub repository and apply the Blueprint. `CORS_ORIGINS` is set to the Vercel production origin. Update it if the Vercel domain changes. The backend Dockerfile uses Render's assigned `PORT` and runs Alembic before starting FastAPI.
 
-In Vercel, import the same GitHub repository and set the project root directory to `frontend`, build command to `npm run build`, and output directory to `dist`. The included `frontend/vercel.json` enables React Router deep links.
+The Vercel project is deployed at `https://krikbuzz-live.vercel.app`. It imports the same GitHub repository with root directory `frontend`, build command `npm run build`, and output directory `dist`. The included `frontend/vercel.json` enables React Router deep links.
 
-After the Render API is live, set this Vercel production environment value and redeploy the frontend:
+The deployed frontend uses this Vercel production environment value:
 
 - `VITE_API_BASE_URL`: the public HTTPS origin for the backend, such as `https://api.example.com` (no trailing slash).
 
@@ -20,7 +20,16 @@ Set this backend environment value to the exact Vercel production origin:
 
 - `CORS_ORIGINS`: for example, `https://krikbuzz-live.vercel.app`.
 
-Render provides HTTPS for the backend service and forwards WebSocket traffic. Set `CORS_ORIGINS` to the exact Vercel production origin (for example, `https://krikbuzz-live.vercel.app`). Keep PostgreSQL, Redis, `POSTGRES_PASSWORD`, and `JWT_SECRET` on the backend host only. Vercel deployment cannot be finished until the backend has a reachable HTTPS origin.
+Render provides HTTPS for the backend service and forwards WebSocket traffic. Its `CORS_ORIGINS` is set to the exact Vercel production origin. Keep PostgreSQL, Redis, `POSTGRES_PASSWORD`, and `JWT_SECRET` on the backend host only.
+
+### Public deployment verification
+
+- Frontend: `https://krikbuzz-live.vercel.app` serves the Krikbuzz Live page.
+- Backend: `https://krikbuzz-api-ky68.onrender.com/api/health` returns `{"status":"ok"}`.
+- Match API: the public `/api/matches` endpoint returns the live demo match.
+- CORS: an `OPTIONS` preflight from the Vercel origin returns HTTP 200 and the expected `access-control-allow-origin` header.
+- Secure WebSocket: `wss://krikbuzz-api-ky68.onrender.com/ws?matchId=demo&since=0` delivered increasing ball sequence numbers during a live smoke check.
+- A public 50-client load test has not been run. The recorded 50-client result is from the local WSL Docker network only.
 
 ### Free-tier limits
 
@@ -50,8 +59,8 @@ The command refuses to run unless `APP_ENV=production`. Store the credentials in
 ## Remaining deployment blockers
 
 - Chat moderation is deterministic phrase/spam filtering, not AI moderation. Gemini commentary is supplementary and only requested for wickets and boundaries, not every delivery.
-- Compose exposes plain HTTP on ports 80 and 8000. Add HTTPS termination before using real accounts or credentials on a public network.
-- The local WSL Compose stack was rebuilt and all five services became healthy. A 50-client local load check passed, but the public-host path and HTTPS have not been tested.
+- Local Compose exposes plain HTTP on ports 80 and 8000; the public Render and Vercel services use HTTPS.
+- The local WSL Compose stack was rebuilt and all five services became healthy. Basic public API, CORS, and WebSocket smoke checks passed; public load and recovery checks remain unverified.
 
 ## Start the stack
 

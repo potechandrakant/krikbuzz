@@ -29,7 +29,7 @@ The earlier 20-VU baseline passed 4,780/4,780 checks with WebSocket connection p
 ## Not run
 
 - The k6 results are local checks, not public-network or production-capacity guarantees. A restore to a disposable local database passed; a production recovery drill remains untested.
-- Frontend component/integration tests and public deployment/TLS tests: not configured or not executed.
+- Frontend component/integration tests and public 50-client load/recovery tests: not configured or not executed. Basic public deployment checks are recorded below.
 
 ## Security and load-readiness follow-up
 
@@ -37,4 +37,4 @@ The earlier 20-VU baseline passed 4,780/4,780 checks with WebSocket connection p
 - Updated `load-test.js` to check WebSocket upgrade, ready events, increasing ball sequences, and live-ball latency, with configurable URL/VU/duration. The backend application suite passed **62 tests**; targeted simulator tests after the live-event timestamp fix passed **20 tests**. The repository-wide pytest command also collects the standalone `test_db.py` connectivity script, which timed out against its configured external database during this verification; that is separate from the application suite.
 - The rebuilt WSL Compose stack reported all five services healthy; `/` and `/api/health` responded, and the demo match was live. Specific rate-limit behavior has not been tested. The rate and connection limits are only effective when requests pass through Nginx.
 - Added `scripts/backup-postgres.ps1` for Windows Docker CLI use and `scripts/backup-postgres-wsl.sh` for Ubuntu WSL. The WSL script created and verified a timestamped custom-format archive; restoring it to a disposable PostgreSQL 16 container recovered all nine tables.
-- Deployment verification: production settings accepted valid PostgreSQL/JWT configuration; `docker compose config --quiet` passed; backend suite **62 passed**; frontend lint/build passed; Docker image rebuild passed; all five containers became healthy. The Vite build still prints upstream `use client` directive warnings. The local live-feed load check passed as described above; public deployment and HTTPS remain unverified.
+- Deployment verification: production settings accepted valid PostgreSQL/JWT configuration; `docker compose config --quiet` passed; backend suite **62 passed**; frontend lint/build passed; Docker image rebuild passed; all five local containers became healthy. Vercel frontend and Render backend are live over HTTPS. Public health returned `{"status":"ok"}`, the match list returned the demo match, a CORS preflight from Vercel returned HTTP 200, and the secure WebSocket delivered increasing ball sequences. The Vite build still prints upstream `use client` directive warnings. Public 50-client load and production recovery remain unverified.

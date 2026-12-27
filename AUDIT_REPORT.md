@@ -2,7 +2,7 @@
 
 ## Executive summary
 
-The authentication, two-innings scorecard/result, match restart, live-delivery replay, and analytics paths have been reviewed and repaired where practical. An Alembic baseline now replaces implicit startup `create_all` and runs during container startup. A one-time production admin command is now available and covered by tests. The application is **not production-ready yet**: existing schema evolution remains to be designed, HTTPS and public deployment are missing, the required AI moderation/per-delivery commentary are incomplete, and live-delivery latency plus multi-instance behavior remain unverified.
+The authentication, two-innings scorecard/result, match restart, live-delivery replay, and analytics paths have been reviewed and repaired where practical. An Alembic baseline now replaces implicit startup `create_all` and runs during container startup. A one-time production admin command is now available and covered by tests. The application is deployed to Vercel and Render with HTTPS, and public health, CORS, match API, and WebSocket smoke checks passed. Existing schema evolution, required AI moderation/per-delivery commentary, public load behavior, and multi-instance behavior remain incomplete or unverified.
 
 This report describes the checked-out workspace as it exists now. The workspace has no Git metadata, so a baseline diff and repository history review were unavailable.
 
@@ -24,8 +24,8 @@ Reviewed the FastAPI routes, settings, database models and tests; React authenti
 | Ask Match / AI commentary | Partially implemented | Gemini powers Ask Match and can supplement wicket/boundary commentary; other balls use factual fallback, AI moderation and AI commentary on every ball are missing. |
 | Admin | Partially implemented | Server-side simulator controls and stats are protected; a lightweight dashboard and one-time production admin command exist; broader match-management UI is absent. |
 | Database | Partially implemented | SQLAlchemy models and persistent SQLite/PostgreSQL configuration exist; Alembic baseline is added, but explicit legacy schema evolution and production PostgreSQL verification remain. |
-| Deployment | Partially implemented | Compose, Dockerfiles, restart policies, health checks and Nginx routing are configured; a prior local WSL stack was healthy. Latest image rebuild, public deployment and TLS are not verified. |
-| QA | Partially implemented | 62 backend tests, React Hooks ESLint, TypeScript/production build, and Compose configuration pass; a corrected local 50-client run measured 757 live balls at 67 ms p95; public-network behavior and frontend component tests are absent. |
+| Deployment | Partially implemented | Vercel frontend and Render API/PostgreSQL/Key Value are deployed with HTTPS; public health, CORS, match API, and WebSocket smoke checks passed. Free-tier sleep and database expiry limit availability and retention. |
+| QA | Partially implemented | 62 backend tests, React Hooks ESLint, TypeScript/production build, and Compose configuration pass; a corrected local 50-client run measured 757 live balls at 67 ms p95; public 50-client load testing and frontend component tests remain absent. |
 
 ## Findings
 
