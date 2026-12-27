@@ -1,0 +1,19 @@
+.env
+**/.env
+backend/.venv/
+backend/krikbuzz.db
+backend/*.db
+**/__pycache__/
+**/.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+*.py[cod]
+backups/
+
+# Historical local copies, retained outside the submitted source tree.
+backend/app/main_before_gemini.py
+backend/app/main_before_redis.py
+backend/app/main_redis_pubsub.py
+backend/main_gemini_updated.py
+backend/migrations/env_backup.py
+backend/migrations/env.py.backup

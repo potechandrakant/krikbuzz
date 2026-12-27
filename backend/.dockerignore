@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!requirements.txt
+!alembic.ini
+!migrations/
+!migrations/**
+!app/
+!app/**
+app/__pycache__/
+app/main_before_gemini.py
+app/main_before_redis.py
+app/main_redis_pubsub.py
+migrations/__pycache__/
+migrations/env_backup.py
+migrations/env.py.backup
+**/*.pyc
