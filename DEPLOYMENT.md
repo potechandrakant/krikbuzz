@@ -10,7 +10,7 @@ The reverse proxy serves the site and API on ports 80 and 8000. FastAPI docs are
 
 The root `render.yaml` defines the FastAPI backend, PostgreSQL database, and Redis-compatible Key Value service. In Render, create a Blueprint from the `potechandrakant/krikbuzz` GitHub repository and apply the Blueprint. `CORS_ORIGINS` is set to the Vercel production origin. Update it if the Vercel domain changes. The backend Dockerfile uses Render's assigned `PORT` and runs Alembic before starting FastAPI.
 
-The Vercel project is deployed at `https://krikbuzz-live.vercel.app`. It imports the same GitHub repository with root directory `frontend`, build command `npm run build`, and output directory `dist`. The included `frontend/vercel.json` enables React Router deep links.
+The Vercel project is deployed at `https://krikbuzz-live-iota-eight.vercel.app`. It imports the same GitHub repository with root directory `frontend`, build command `npm run build`, and output directory `dist`. The included `frontend/vercel.json` enables React Router deep links.
 
 The deployed frontend uses this Vercel production environment value:
 
@@ -24,7 +24,7 @@ Render provides HTTPS for the backend service and forwards WebSocket traffic. It
 
 ### Public deployment verification
 
-- Frontend: `https://krikbuzz-live.vercel.app` serves the Krikbuzz Live page.
+- Frontend: `https://krikbuzz-live-iota-eight.vercel.app` serves the Krikbuzz Live page.
 - Backend: `https://krikbuzz-api-ky68.onrender.com/api/health` returns `{"status":"ok"}`.
 - Match API: the public `/api/matches` endpoint returns the live demo match.
 - CORS: an `OPTIONS` preflight from the Vercel origin returns HTTP 200 and the expected `access-control-allow-origin` header.
