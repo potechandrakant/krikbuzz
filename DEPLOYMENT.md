@@ -6,11 +6,13 @@ Docker Compose runs PostgreSQL, Redis, the FastAPI backend, a static Vite build,
 
 The reverse proxy serves the site and API on ports 80 and 8000. FastAPI docs are available only outside production. Both ports are plain HTTP. For a public deployment, put a TLS-terminating load balancer or HTTPS reverse proxy in front, redirect HTTP to HTTPS, and configure its WebSocket forwarding and idle timeout. Do not expose the PostgreSQL or Redis container ports publicly.
 
-## Vercel frontend with an OCI backend
+## Vercel frontend with a Render backend
 
-Vercel can serve the React/Vite frontend, while the existing Compose stack runs on an always-on VM. In Vercel, set the project root directory to `frontend`, use `npm run build`, and set the output directory to `dist`. The included `frontend/vercel.json` enables React Router deep links.
+The root `render.yaml` defines the FastAPI backend, PostgreSQL database, and Redis-compatible Key Value service. In Render, create a Blueprint from the `potechandrakant/krikbuzz` GitHub repository and apply the Blueprint. Render asks for `CORS_ORIGINS`; set this after Vercel creates the frontend domain, or update the service environment before testing browser requests. The backend Dockerfile uses Render's assigned `PORT` and runs Alembic before starting FastAPI.
 
-Set these Vercel production environment values before deploying:
+In Vercel, import the same GitHub repository and set the project root directory to `frontend`, build command to `npm run build`, and output directory to `dist`. The included `frontend/vercel.json` enables React Router deep links.
+
+After the Render API is live, set this Vercel production environment value and redeploy the frontend:
 
 - `VITE_API_BASE_URL`: the public HTTPS origin for the backend, such as `https://api.example.com` (no trailing slash).
 
@@ -18,7 +20,11 @@ Set this backend environment value to the exact Vercel production origin:
 
 - `CORS_ORIGINS`: for example, `https://krikbuzz-live.vercel.app`.
 
-The backend origin must serve HTTPS and forward both `/api` and `/ws` to FastAPI. The Vercel origin must use HTTPS too, otherwise browsers block the API/WebSocket connection as mixed content. Keep PostgreSQL, Redis, `POSTGRES_PASSWORD`, `JWT_SECRET`, and `GEMINI_API_KEY` on the backend host only. Vercel deployment cannot be finished until the backend has a reachable HTTPS origin.
+Render provides HTTPS for the backend service and forwards WebSocket traffic. Set `CORS_ORIGINS` to the exact Vercel production origin (for example, `https://krikbuzz-live.vercel.app`). Keep PostgreSQL, Redis, `POSTGRES_PASSWORD`, and `JWT_SECRET` on the backend host only. Vercel deployment cannot be finished until the backend has a reachable HTTPS origin.
+
+### Free-tier limits
+
+The Render Blueprint uses free plans because this project needs a no-cost competition deployment. Render's free web service can sleep after 15 minutes without incoming traffic, and its free PostgreSQL database expires 30 days after creation. Free Key Value is in-memory and can lose state after a restart. This is suitable for a temporary demo but does not guarantee an always-live simulator or data retention through January 31. Upgrade the affected services or switch to persistent paid hosting before relying on it for the brief's full availability window.
 
 ## Prepare secrets
 

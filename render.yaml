@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: krikbuzz-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: krikbuzz-postgres
+          property: connectionString
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: krikbuzz-postgres
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REDIS_URL
+        fromService:
+          name: krikbuzz-redis
+          type: keyvalue
+          property: connectionString
+      - key: CORS_ORIGINS
+        sync: false
+
+  - type: keyvalue
+    name: krikbuzz-redis
+    plan: free
+    region: singapore
+    maxmemoryPolicy: allkeys-lru
+
+databases:
+  - name: krikbuzz-postgres
+    databaseName: krikbuzz
+    user: krikbuzz
+    plan: free
+    region: singapore
+    postgresMajorVersion: 16
