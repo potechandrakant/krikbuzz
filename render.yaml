@@ -33,6 +33,7 @@ services:
     plan: free
     region: singapore
     maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
 
 databases:
   - name: krikbuzz-postgres
