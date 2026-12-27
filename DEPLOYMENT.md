@@ -18,7 +18,7 @@ The deployed frontend uses this Vercel production environment value:
 
 Set this backend environment value to the exact Vercel production origin:
 
-- `CORS_ORIGINS`: for example, `https://krikbuzz-live.vercel.app`.
+- `CORS_ORIGINS`: `https://krikbuzz-live-iota-eight.vercel.app`.
 
 Render provides HTTPS for the backend service and forwards WebSocket traffic. Its `CORS_ORIGINS` is set to the exact Vercel production origin. Keep PostgreSQL, Redis, `POSTGRES_PASSWORD`, and `JWT_SECRET` on the backend host only.
 
