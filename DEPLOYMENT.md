@@ -45,7 +45,7 @@ The command refuses to run unless `APP_ENV=production`. Store the credentials in
 
 - Chat moderation is deterministic phrase/spam filtering, not AI moderation. Gemini commentary is supplementary and only requested for wickets and boundaries, not every delivery.
 - Compose exposes plain HTTP on ports 80 and 8000. Add HTTPS termination before using real accounts or credentials on a public network.
-- The current stack has not been rebuilt or health-checked since the latest workspace changes because Docker is unavailable in this session.
+- The local WSL Compose stack was rebuilt and all five services became healthy. A 50-client local load check passed, but the public-host path and HTTPS have not been tested.
 
 ## Start the stack
 

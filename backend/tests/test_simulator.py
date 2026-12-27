@@ -76,6 +76,10 @@ async def test_wide_does_not_advance_legal_ball_but_advances_sequence(monkeypatc
     balls = (await db.scalars(select(Ball).where(Ball.match_id == "demo").order_by(Ball.seq))).all()
 
     assert [first["seq"], second["seq"]] == [1, 2]
+    assert first["type"] == "ball"
+    assert first["isLegal"] is False
+    assert first["extraType"] == "WD"
+    assert first["createdAt"]
     assert [ball.is_legal for ball in balls] == [False, False]
     assert [ball.ball_number for ball in balls] == [1, 1]
     assert innings.legal_balls == 0

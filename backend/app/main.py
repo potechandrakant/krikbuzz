@@ -2013,7 +2013,11 @@ async def generate_ball(db: AsyncSession) -> dict[str, Any] | None:
         "runs": total_runs,
         "totalRuns": innings.total_runs,
         "wickets": innings.wickets,
+        "isWicket": is_wicket,
+        "isLegal": is_legal,
+        "extraType": extra_type,
         "commentary": commentary,
+        "createdAt": ball.created_at.isoformat() if ball.created_at else utc_now_iso(),
     }
     await broadcast("demo", event)
     schedule_ai_commentary(

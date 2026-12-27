@@ -25,7 +25,7 @@ Reviewed the FastAPI routes, settings, database models and tests; React authenti
 | Admin | Partially implemented | Server-side simulator controls and stats are protected; a lightweight dashboard and one-time production admin command exist; broader match-management UI is absent. |
 | Database | Partially implemented | SQLAlchemy models and persistent SQLite/PostgreSQL configuration exist; Alembic baseline is added, but explicit legacy schema evolution and production PostgreSQL verification remain. |
 | Deployment | Partially implemented | Compose, Dockerfiles, restart policies, health checks and Nginx routing are configured; a prior local WSL stack was healthy. Latest image rebuild, public deployment and TLS are not verified. |
-| QA | Partially implemented | 62 backend tests, React Hooks ESLint, TypeScript/production build, and Compose configuration pass; the 50-client test measured connections/replay but had no live-ball latency samples; no frontend component tests. |
+| QA | Partially implemented | 62 backend tests, React Hooks ESLint, TypeScript/production build, and Compose configuration pass; a corrected local 50-client run measured 757 live balls at 67 ms p95; public-network behavior and frontend component tests are absent. |
 
 ## Findings
 
@@ -97,7 +97,7 @@ The frontend now has a React Hooks ESLint check and TypeScript/production build,
 | Backend `/api/health`, development `/docs`, match detail and ball replay | HTTP 200 |
 | Docker Compose local stack | PostgreSQL, Redis, backend, frontend and Nginx all healthy; site returned HTTP 200 and `/api/health` returned `{"status":"ok"}` |
 | 20-VU, 30-second k6 WebSocket baseline | Passed; 4,780/4,780 checks, WebSocket connection p95 136 ms |
-| 50-VU, 30-second k6 WebSocket run | 3,350/3,350 checks and connection p95 178 ms; no live-ball latency samples, so the under-one-second target remains unverified |
+| 50-VU, 30-second k6 WebSocket run | Corrected run passed 2,057/2,057 checks; 757 live-ball samples, delivery p95 67 ms/max 478 ms, connection p95 916 ms; measured inside local WSL Compose, not on a public link |
 | PostgreSQL backup and disposable restore | Archive verified; restore recovered all nine tables in a disposable PostgreSQL 16 container |
 | Vite `/api/health` proxy | HTTP 200 |
 | Existing demo match | Exactly 2 scorecards, result present; replay returns 286 deliveries from innings 1 and 2 |
@@ -112,7 +112,7 @@ The test suite covers API/auth contracts, CORS, replay, prediction validation/sc
 
 - Specific Nginx rate-limit and WebSocket cap behavior under rejected/excess traffic.
 - Forward Alembic upgrades for existing schema changes, migration backups, and production data repair.
-- Multi-process/multi-replica realtime behavior.
+- Multi-process/multi-replica realtime behavior and public-network latency.
 - Interactive production admin command against Compose, operational secrets rotation, dependency vulnerability scanning, and full end-to-end browser tests.
 
 ## Recommended next steps

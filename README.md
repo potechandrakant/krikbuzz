@@ -66,7 +66,7 @@ Run those commands from Ubuntu WSL when using the WSL Docker Engine. Open `http:
 ## Feature status and AI usage
 
 - Implemented: auth and server-side roles, persistent demo scores and replay, predictions/scoring, leaderboards, realtime chat, an admin simulator control page, grounded Ask Match fallback, Compose deployment, and database backups.
-- Partial: complete cricket scoring rules, live leaderboard updates, Gemini commentary for every delivery, AI chat moderation, public HTTPS deployment, and measured under-one-second live delivery to 50 clients.
+- Partial: complete cricket scoring rules, live leaderboard updates, Gemini commentary for every delivery, AI chat moderation, and public HTTPS deployment. A local 50-client/30-second run measured live-delivery p95 at 67 ms; the public-network path remains unverified.
 - AI use: when `GEMINI_API_KEY` is configured, Ask Match receives a prompt containing stored match context and is instructed to use only those facts; a deterministic data-grounded answer is returned if Gemini is unavailable. Gemini commentary is requested only for wickets and boundaries and is restricted to approved reaction phrases. Chat moderation is deterministic and does not call an LLM.
 - Test logins: no shared public credentials are provided. Create a fan account through signup; create the deployment admin with the one-time command above.
 
