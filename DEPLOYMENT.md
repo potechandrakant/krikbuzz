@@ -8,7 +8,7 @@ The reverse proxy serves the site and API on ports 80 and 8000. FastAPI docs are
 
 ## Vercel frontend with a Render backend
 
-The root `render.yaml` defines the FastAPI backend, PostgreSQL database, and Redis-compatible Key Value service. In Render, create a Blueprint from the `potechandrakant/krikbuzz` GitHub repository and apply the Blueprint. Render asks for `CORS_ORIGINS`; set this after Vercel creates the frontend domain, or update the service environment before testing browser requests. The backend Dockerfile uses Render's assigned `PORT` and runs Alembic before starting FastAPI.
+The root `render.yaml` defines the FastAPI backend, PostgreSQL database, and Redis-compatible Key Value service. In Render, create a Blueprint from the `potechandrakant/krikbuzz` GitHub repository and apply the Blueprint. `CORS_ORIGINS` is set to the Vercel production origin. Update it if the Vercel domain changes. The backend Dockerfile uses Render's assigned `PORT` and runs Alembic before starting FastAPI.
 
 In Vercel, import the same GitHub repository and set the project root directory to `frontend`, build command to `npm run build`, and output directory to `dist`. The included `frontend/vercel.json` enables React Router deep links.
 
